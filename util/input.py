@@ -25,5 +25,7 @@ def _download_input(day: int) -> Path:
 
 
 def get_input(day: int) -> str:
+    if not day:
+        raise ValueError('Invalid day')
     input_file = _download_input(day)
     return input_file.read_text().strip()
